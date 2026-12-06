@@ -75,10 +75,10 @@ function nextBranches(tree, id) {
 // ---- MCP server (fresh instance per request = stateless) --------------------
 function buildServer(setter) {
   const server = new McpServer(
-    { name: 'ffc-setter', version: '0.1.0' },
+    { name: 'leila-setter-copilot', version: '0.1.0' },
     {
       instructions:
-        'You are an FFC setter coach. Use these READ-ONLY tools to see the ' +
+        'You are Leila, the FFC setter copilot. Use these READ-ONLY tools to see the ' +
         'setter inbox: the conversations, each lead\'s name and status, the ' +
         'full message threads, and where each lead sits in the script tree ' +
         '("the brain"). You cannot change anything — only look and advise. ' +
