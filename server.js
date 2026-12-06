@@ -37,7 +37,7 @@ import { z } from 'zod';
 
 const PORT = process.env.PORT || 3470;
 const DASH_BASE = process.env.DASH_BASE || 'http://localhost:3461';
-const DASH_PASS = process.env.DASH_PASS || '353535';
+const DASH_PASS = process.env.DASH_PASS || ''; // set via env (dashboard gate pass) — never hardcode
 
 // Token -> setter label. Set via SETTER_TOKENS env (JSON). Falls back to a
 // single dev token so the server still boots for local testing.
