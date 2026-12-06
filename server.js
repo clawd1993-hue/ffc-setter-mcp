@@ -197,7 +197,9 @@ async function handle(req, res) {
     let transport = sid ? transports[sid] : undefined;
     if (!transport) {
       if (req.method !== 'POST' || !isInitializeRequest(req.body)) {
-        return res.status(400).json({ jsonrpc: '2.0', error: { code: -32000, message: 'No valid session — send initialize first' }, id: null });
+        // Unknown/expired session (e.g. after a redeploy or idle sleep). Per the MCP
+        // spec, answer 404 so the client silently re-initializes instead of hard-failing.
+        return res.status(404).json({ jsonrpc: '2.0', error: { code: -32001, message: 'Session expired — reinitialize' }, id: (req.body && req.body.id) || null });
       }
       transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: () => randomUUID(),
